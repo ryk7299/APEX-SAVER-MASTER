@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><script data-bard-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImE3ZDBjMDE5Y2FiMTRkYmM2YzZmMjZmY2QzNmYwZjc1MmIwOTU2YzgiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMzgxODY3MDIxNjc2NTM3NzE1NiIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzM4ZWY0YjY5Y2UyOGYyYTNfYXBleF9jYWxjLmh0bWwtNzY3In0sImV4cCI6MTc4MjUwNzE5NiwiaWF0IjoxNzgyNTAzNTk2LCJhbGciOiJSUzI1NiJ9.SPuuQgY3Y7aDY0FX3-YD6oDV3wMNsthWqFytAwcXTYF5cDKhfczktIXTGNfqJfq4c5Gq6x9QdWA1h1-89tB6ad2NjaB4ukN3vdBqAxERYKk0cdMK162aCvrMKI2CbVVMo6TLlSPttU95zw5knXrUyw_aUDZ2SNSCL5VOtuihJJeZPuON8lJQW9vAYHh6Y4aHk7c2imtJF8SlHDS_b2QBgv7tpQETaHftWkpaxvXc68Ki9ySl2q52GytS5IwPuZzhu41yb8hrZjO-RqJz7hGRLbojt9bqaKwMhfecIpxBqLjtknN6l-nMVjewDKRQP-yJRxv-zDbRb32yYUQyk_nJ0w","c_38ef4b69ce28f2a3_apex_calc.html-767")</script><script data-bard-injected="true">(function() {
+  document.addEventListener('mouseup', function(e) {
+    const selection = window.getSelection();
+    const selectedText = selection ? selection.toString().trim() : '';
+    if (selectedText.length > 0) {
+      const range = selection.getRangeAt(0);
+      // Clone the original user selection range before DOM manipulation. In browser DOM mechanics,
+      // removing temporary nodes from within an active selection invalidates and collapses the selection pointers.
+      const originalRange = range.cloneRange();
+      const rect = range.getBoundingClientRect();
+
+      const startTag = document.createTextNode('<selection-tag>');
+      const endTag = document.createTextNode('</selection-tag>');
+
+      const rangeStart = range.cloneRange();
+      rangeStart.collapse(true);
+
+      const rangeEnd = range.cloneRange();
+      rangeEnd.collapse(false);
+
+      // Insert end tag first to avoid shifting start boundary if they are in the same node.
+      rangeEnd.insertNode(endTag);
+      rangeStart.insertNode(startTag);
+
+      const fullTextWithTags = document.body.innerText;
+
+      if (startTag.parentNode) {
+        startTag.parentNode.removeChild(startTag);
+      }
+      if (endTag.parentNode) {
+        endTag.parentNode.removeChild(endTag);
+      }
+
+      // Explicitly restore the user's original selection range. Without this restoration, the selection collapses
+      // instantly, causing subsequent mouse movements or clicks to evaluate window.getSelection() as empty,
+      // which triggers a premature textSelectionCleared post-message that wipes out artifactTextWithTags in the store.
+      selection.removeAllRanges();
+      selection.addRange(originalRange);
+
+      window.parent.postMessage({
+        type: 'textSelection',
+        text: selectedText,
+        fullTextWithTags: fullTextWithTags,
+        rect: {
+          top: rect.top,
+          left: rect.left,
+          bottom: rect.bottom,
+          right: rect.right,
+          width: rect.width,
+          height: rect.height,
+        },
+      }, '*');
+    } else {
+      window.parent.postMessage({
+        type: 'textSelectionCleared',
+      }, '*');
+    }
+  }, true);
+})();</script><script data-bard-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-injected="true">(function(){'use strict';var h=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function l(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var n=l(this);
+function p(a,b){if(b)a:{var d=n;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&h(d,a,{configurable:!0,writable:!0,value:b})}}function r(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function t(a){return r(a())}
+p("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});p("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function u(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var v=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let x=null;function y(a={}){return x?x:a.l?x=a.l:x=w(window.getComputedStyle(document.documentElement))}function z(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function A(a,b={}){var d;if(!(d=b.width)){d=z(a,"border-left-width");var c=z(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=z(a,"border-top-width"),c=z(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function B(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function C(a){return t(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function D(a,b,d){return t(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return C(c)})}
+var E=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||E(a,b)};function F(a,b){return y(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function G(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=v();try{b.className=`${b.className} ${f}`}catch(k){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=F(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function H(a){return a.search(/^(data:)/)!==-1}function I(a,b,d){return t(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var k=new FileReader;k.onerror=g;k.onloadend=()=>{try{f(d({o:c,result:k.result}))}catch(m){g(m)}};k.readAsDataURL(e)})})}const J={};function K(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function L(a,b,d){return t(function*(){var c=K(a,b,d.C);if(J[c]!=null)return J[c];d.u&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield I(a,d.i,({o:g,result:k})=>{b||(b=g.headers.get("Content-Type")||"");return k.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.B||""}return J[c]=e})};const M={P:"application/font-woff",R:"application/font-woff",N:"application/font-truetype",v:"application/vnd.ms-fontobject",H:"image/png",F:"image/jpeg",D:"image/jpeg",A:"image/gif",M:"image/tiff",L:"image/svg+xml",O:"image/webp"};function N(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function O(a){return t(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):B(b)})}function aa(a,b){return t(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return B(d)}d=a.poster;d=yield L(d,M[N(d).toLowerCase()]||"",b);return B(d)})}
+function ba(a,b){return t(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield P(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ca(a,b){return t(function*(){return E(a,HTMLCanvasElement)?O(a):E(a,HTMLVideoElement)?aa(a,b):E(a,HTMLIFrameElement)?ba(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function da(a,b,d){return t(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(E(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||E(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>P(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function ea(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):y(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);E(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function fa(a,b){E(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function ha(a,b){return t(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield P(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function P(a,b,d){return t(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ca(c,b)).then(c=>da(a,c,b)).then(c=>{E(c,Element)&&(ea(a,c,b),G(a,c,":before",b),G(a,c,":after",b),E(a,HTMLTextAreaElement)&&(c.textContent=a.value),E(a,HTMLInputElement)&&c.setAttribute("value",a.value),fa(a,c));return c}).then(c=>ha(c,b)):null})};const Q=/url\((['"]?)([^'"]+?)\1\)/g,ia=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,ja=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function ka(a){var b=[];a.replace(Q,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!H(d))}
+function la(a,b,d,c){return t(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield L(e,M[N(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function ma(a,{I:b}){return b?a.replace(ja,d=>{for(;;){let [c,,e]=ia.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function R(a,b,d){return t(function*(){if(a.search(Q)===-1)return a;var c=ma(a,d);return ka(c).reduce((e,f)=>e.then(g=>la(g,f,b,d)),Promise.resolve(c))})};function S(a,b,d){return t(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield R(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function na(a,b){return t(function*(){(yield S("background",a,b))||(yield S("background-image",a,b));(yield S("mask",a,b))||(yield S("-webkit-mask",a,b))||(yield S("mask-image",a,b))||(yield S("-webkit-mask-image",a,b))})}
+function oa(a,b){return t(function*(){var d=E(a,HTMLImageElement);if(d&&!H(a.src)||E(a,SVGImageElement)&&!H(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield L(c,M[N(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.m?(...k)=>{try{f(b.m(...k))}catch(m){g(m)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function pa(a,b){return t(function*(){var d=w(a.childNodes).map(c=>T(c,b));yield Promise.all(d).then(()=>a)})}function T(a,b){return t(function*(){E(a,Element)&&(yield na(a,b),yield oa(a,b),yield pa(a,b))})};const U={};function V(a){return t(function*(){var b=U[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return U[a]=b})}function W(a,b){return t(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>t(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return I(g,b.i,({result:k})=>{d=d.replace(f,`url(${k})`);return[f,k]})}));return Promise.all(e).then(()=>d)})}
+function X(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function qa(a,b){return t(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let k=g+1;f=V(f.href).then(m=>W(m,b)).then(m=>X(m).forEach(q=>{try{e.insertRule(q,q.startsWith("@import")?k+=1:e.cssRules.length)}catch(Da){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(k=>k.href==null)||document.styleSheets[0];e.href!=null&&c.push(V(e.href).then(k=>W(k,b)).then(k=>X(k).forEach(m=>{g.insertRule(m,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function ra(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(Q)!==-1)}function sa(a,b){return t(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=w(a.ownerDocument.styleSheets);d=yield qa(d,b);return ra(d)})}
+function ta(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function ua(a,b){return t(function*(){var d=yield sa(a,b),c=ta(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>R(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function va(a,b){return t(function*(){var d=b.j!=null?b.j:b.K?null:yield ua(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function wa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield P(a,b,!0);yield va(e,b);yield T(e,b);u(e,b);return yield D(e,d,c)})}
+function xa(a,b={}){return t(function*(){var {width:d,height:c}=A(a,b),e=yield wa(a,b);e=yield B(e);var f=document.createElement("canvas"),g=f.getContext("2d"),k=b.G||window.devicePixelRatio||1,m=b.h||d,q=b.g||c;f.width=m*k;f.height=q*k;!b.J&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${m}`;f.style.height=`${q}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function ya(a,b={}){return t(function*(){return(yield xa(a,b)).toDataURL()})};const za=["gemini.google.com","corp.google.com","proxy.googlers.com"];function Y(){return document.body.querySelectorAll('[class*="animate"]').length>0}function Z(a){return t(function*(){try{return yield ya(a,{h:a.offsetWidth,g:a.offsetHeight})}catch(d){var b=a.offsetHeight;let c=document.createElement("canvas");c.width=a.offsetWidth;c.height=b;return c.toDataURL("image/png")}})}
+function Aa(){return t(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ba(a){return t(function*(){var b=document.body;if(Y()){var d=yield Aa();b=d;document.body.appendChild(d)}d=yield Z(b);Y()&&document.body.removeChild(b);window.parent.postMessage({type:"SEND_SCREENSHOT",image:d,topOffset:document.documentElement.scrollTop},a.origin)})}function Ca(a){return t(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}
+window.addEventListener("message",a=>t(function*(){if(za.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ba(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ca(a)))}}));
+})();</script><script data-bard-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.g=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.h="";var l=0,t=null,r=null,q=[],F=new TextEncoder,G=new TextDecoder;
+c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*16|0;return(f===
+"x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;(g=t)==null||g.postMessage(a)}};
+Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex 英雄 24/36箱收集与里程碑最优省钱规划器</title>
+    <!-- 引入 Tailwind CSS 构建现代化响应式游戏风界面 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #07090e;
+            color: #f3f4f6;
+        }
+
+        .font-apex {
+            font-family: 'Rajdhani', 'Inter', sans-serif;
+        }
+
+        /* 游戏风微光与色调定义 */
+        .apex-red {
+            color: #FF4654;
+        }
+        .bg-apex-red {
+            background-color: #FF4654;
+        }
+        .border-apex-red {
+            border-color: #FF4654;
+        }
+        .hover-bg-apex-red:hover {
+            background-color: #e03b47;
+        }
+        .apex-glow {
+            box-shadow: 0 0 20px rgba(255, 70, 84, 0.15);
+        }
+
+        /* 隐藏原生数字输入框箭头 */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d121d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232e42;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b4e6f;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.right-0{right:0px}.top-0{top:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.z-50{z-index:50}.z-\[110\]{z-index:110}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-8{margin-top:2rem}.mb-1{margin-bottom:0.25rem}.mb-4{margin-bottom:1rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mb-3{margin-bottom:0.75rem}.mt-16{margin-top:4rem}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-9{height:2.25rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-64{height:16rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-4{height:1rem}.min-h-screen{min-height:100vh}.w-2\.5{width:0.625rem}.w-9{width:2.25rem}.w-full{width:100%}.w-2{width:0.5rem}.w-3{width:0.75rem}.w-64{width:16rem}.w-12{width:3rem}.w-20{width:5rem}.w-4{width:1rem}.max-w-7xl{max-width:80rem}.flex-1{flex:1 1 0%}.-translate-y-12{--tw-translate-y:-3rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-x-12{--tw-translate-x:3rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-not-allowed{cursor:not-allowed}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-1{gap:0.25rem}.gap-2\.5{gap:0.625rem}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-2xl{border-radius:1rem}.rounded-r-lg{border-top-right-radius:0.5rem;border-bottom-right-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-\[\#FF4654\]{--tw-border-opacity:1;border-color:rgb(255 70 84 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-gray-800{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.border-gray-800\/60{border-color:rgb(31 41 55 / 0.6)}.border-gray-800\/80{border-color:rgb(31 41 55 / 0.8)}.border-red-900\/40{border-color:rgb(127 29 29 / 0.4)}.border-transparent{border-color:transparent}.border-blue-500\/40{border-color:rgb(59 130 246 / 0.4)}.border-emerald-950\/30{border-color:rgb(2 44 34 / 0.3)}.border-emerald-950\/50{border-color:rgb(2 44 34 / 0.5)}.border-gray-900{--tw-border-opacity:1;border-color:rgb(17 24 39 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-red-950\/50{border-color:rgb(69 10 10 / 0.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.border-yellow-500\/40{border-color:rgb(234 179 8 / 0.4)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-\[\#FF4654\]\/20{border-color:rgb(255 70 84 / 0.2)}.border-yellow-500\/50{border-color:rgb(234 179 8 / 0.5)}.border-blue-500\/50{border-color:rgb(59 130 246 / 0.5)}.bg-\[\#0b0e17\]{--tw-bg-opacity:1;background-color:rgb(11 14 23 / var(--tw-bg-opacity, 1))}.bg-\[\#0e1320\]{--tw-bg-opacity:1;background-color:rgb(14 19 32 / var(--tw-bg-opacity, 1))}.bg-\[\#1b151e\]{--tw-bg-opacity:1;background-color:rgb(27 21 30 / var(--tw-bg-opacity, 1))}.bg-\[\#FF4654\]{--tw-bg-opacity:1;background-color:rgb(255 70 84 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gray-950{--tw-bg-opacity:1;background-color:rgb(3 7 18 / var(--tw-bg-opacity, 1))}.bg-red-500\/10{background-color:rgb(239 68 68 / 0.1)}.bg-blue-500\/10{background-color:rgb(59 130 246 / 0.1)}.bg-blue-500\/30{background-color:rgb(59 130 246 / 0.3)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-red-500\/30{background-color:rgb(239 68 68 / 0.3)}.bg-red-500\/5{background-color:rgb(239 68 68 / 0.05)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/50{background-color:rgb(2 6 23 / 0.5)}.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-yellow-500\/10{background-color:rgb(234 179 8 / 0.1)}.bg-yellow-500\/30{background-color:rgb(234 179 8 / 0.3)}.bg-\[\#05070a\]\/60{background-color:rgb(5 7 10 / 0.6)}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-blue-950\/20{--tw-gradient-from:rgb(23 37 84 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(23 37 84 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-950\/20{--tw-gradient-from:rgb(69 10 10 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(69 10 10 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#121929\]{--tw-gradient-from:#121929 var(--tw-gradient-from-position);--tw-gradient-to:rgb(18 25 41 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-slate-900\/30{--tw-gradient-to:rgb(15 23 42 / 0.3) var(--tw-gradient-to-position)}.to-\[\#080d17\]{--tw-gradient-to:#080d17 var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-2{padding:0.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:0.75rem}.pb-1\.5{padding-bottom:0.375rem}.pb-2{padding-bottom:0.5rem}.pb-4{padding-bottom:1rem}.pt-1{padding-top:0.25rem}.pt-1\.5{padding-top:0.375rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-normal{font-weight:400}.font-semibold{font-weight:600}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-none{line-height:1}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.tracking-tight{letter-spacing:-0.025em}.tracking-tighter{letter-spacing:-0.05em}.text-\[\#FF4654\]{--tw-text-opacity:1;color:rgb(255 70 84 / var(--tw-text-opacity, 1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-400{--tw-text-opacity:1;color:rgb(250 204 21 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71 / var(--tw-text-opacity, 1))}.text-yellow-400\/90{color:rgb(250 204 21 / 0.9)}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.accent-red-500{accent-color:#ef4444}.accent-blue-500{accent-color:#3b82f6}.opacity-60{opacity:0.6}.opacity-80{opacity:0.8}.opacity-75{opacity:0.75}.opacity-0{opacity:0}.opacity-50{opacity:0.5}.opacity-100{opacity:1}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(59\2c 130\2c 246\2c 0\.5\)\]{--tw-shadow:0 0 8px rgba(59,130,246,0.5);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(16\2c 185\2c 129\2c 0\.5\)\]{--tw-shadow:0 0 8px rgba(16,185,129,0.5);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(234\2c 179\2c 8\2c 0\.5\)\]{--tw-shadow:0 0 8px rgba(234,179,8,0.5);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(234\2c 179\2c 8\2c 0\.05\)\]{--tw-shadow:0 0 8px rgba(234,179,8,0.05);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(59\2c 130\2c 246\2c 0\.05\)\]{--tw-shadow:0 0 8px rgba(59,130,246,0.05);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-emerald-950\/40{--tw-shadow-color:rgb(2 44 34 / 0.4);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_8px_rgba\(255\2c 70\2c 84\2c 0\.6\)\]{--tw-drop-shadow:drop-shadow(0 0 8px rgba(255,70,84,0.6));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500\/20:hover{background-color:rgb(59 130 246 / 0.2)}.hover\:bg-gray-700:hover{--tw-bg-opacity:1;background-color:rgb(55 65 81 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-900:hover{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500\/20:hover{background-color:rgb(239 68 68 / 0.2)}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-500\/20:hover{background-color:rgb(234 179 8 / 0.2)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-gray-300:hover{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.hover\:text-\[\#FF4654\]:hover{--tw-text-opacity:1;color:rgb(255 70 84 / var(--tw-text-opacity, 1))}.hover\:text-red-400:hover{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.focus\:border-yellow-500:focus{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.focus\:border-\[\#FF4654\]:focus{--tw-border-opacity:1;border-color:rgb(255 70 84 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-yellow-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(234 179 8 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-9{grid-template-columns:repeat(9, minmax(0, 1fr))}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen pb-20 animate-fade-in">
+
+    <!-- 移除了 sticky top-0 z-50，使其不再随下滑而遮挡屏幕 -->
+    <header class="border-b border-gray-800 bg-[#0b0e17] relative z-50 px-4 py-4 shadow-xl">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <svg class="w-9 h-9 text-[#FF4654] drop-shadow-[0_0_8px_rgba(255,70,84,0.6)]" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6z"></path>
+                </svg>
+                <div>
+                    <h1 class="text-xl font-black tracking-wider font-apex text-white flex items-center gap-2">
+                        APEX <span class="text-[#FF4654]">SAVER</span> MASTER
+                    </h1>
+                    <p class="text-xs text-gray-400">万能省钱规划 · 支持 24 箱/36 箱自定义梯度价格计算器</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+                <!-- 直接下载离线文件按钮 -->
+                <button onclick="downloadHTMLFile()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-4 py-2 rounded-lg font-black transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-950/40">
+                    💾 一键下载离线文件
+                </button>
+                <span class="bg-[#1b151e] text-red-400 border border-red-900/40 text-[11px] px-3 py-2 rounded-lg font-bold uppercase tracking-wider">
+                    ⚡ 排除任何 8 折优惠 (纯原生计算)
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 mt-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <!-- 24箱活动科普 -->
+            <div class="bg-gradient-to-r from-blue-950/20 to-slate-900/30 border-l-4 border-blue-500 p-4 rounded-r-lg shadow">
+                <h3 class="text-sm font-extrabold text-blue-400 flex items-center gap-2">
+                    🔵 24箱：传统收集事件 (Collection Event)
+                </h3>
+                <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+                    <b>对应奖励：</b>特定角色的<span class="text-white font-bold">单人专属传家宝</span>或<span class="text-white font-bold">威望级皮肤</span>。
+                    <br><b>价格规律：</b>全程一律固定价格（通常为 <span class="text-yellow-400 font-mono">700 AC/箱</span>）。
+                    <br><span class="text-blue-300">虽然单价不递增，但先用金属兑换紫装依然能帮你省下大笔金币。</span>
+                </p>
+            </div>
+            <!-- 36箱活动科普 -->
+            <div class="bg-gradient-to-r from-red-950/20 to-slate-900/30 border-l-4 border-[#FF4654] p-4 rounded-r-lg shadow">
+                <h3 class="text-sm font-extrabold text-[#FF4654] flex items-center gap-2">
+                    🔴 36箱：里程碑与大型联动事件 (Milestone Event)
+                </h3>
+                <p class="text-xs text-gray-300 mt-1 leading-relaxed">
+                    <b>对应奖励：</b><span class="text-white font-bold">通用传家宝 / 联动近战武器</span>（如 FF7 联动大剑等）。
+                    <br><b>价格规律：</b>箱子购买单价随着你拥有箱子数<b>梯度暴涨</b>（先抽后兑最划算）。
+                    <br><span class="text-red-400 font-bold">核心铁律：绝对不要开局先用金属兑换！这会强行顶高你的初始箱数，痛失低价折扣段！</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- 导航 Tab 切换 -->
+        <div class="flex border-b border-gray-800 mb-8 gap-2">
+            <button id="tab-calculator" onclick="switchTab('calculator')" class="px-5 py-3 text-sm font-bold border-b-2 border-[#FF4654] text-[#FF4654] transition-all flex items-center gap-2">
+                📊 智能省钱计算与自定义价格
+            </button>
+            <button id="tab-sandbox" onclick="switchTab('sandbox')" class="px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white transition-all flex items-center gap-2">
+                🎮 递增机制模拟沙盒 (实操避坑体验)
+                <span class="bg-red-500/10 text-red-400 text-[10px] px-2 py-0.5 rounded-full font-sans font-normal">价格同步继承</span>
+            </button>
+        </div>
+
+        <!-- 选项卡 1: 计算主页 -->
+        <div id="content-calculator" class="space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <div class="lg:col-span-5 space-y-6">
+                    
+                    <!-- 个人资产输入 -->
+                    <div class="bg-[#0e1320] rounded-xl p-6 border border-gray-800/80 shadow-xl space-y-5">
+                        <h2 class="text-sm font-extrabold text-white border-b border-gray-800 pb-3 flex items-center gap-2 tracking-wide uppercase">
+                            <span class="text-[#FF4654]">01 /</span> 确认活动类型与个人资产
+                        </h2>
+
+                        <!-- 活动类型选择 -->
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">
+                                🎯 目标活动类型 / 奖励总箱数
+                            </label>
+                            <div class="grid grid-cols-2 gap-2 bg-gray-950 p-1.5 rounded-lg border border-gray-800/60">
+                                <button onclick="setEventMode(24)" id="btn-mode-24" class="py-2.5 text-xs font-bold rounded text-gray-400 hover:text-white transition-all flex flex-col items-center">
+                                    <span>24箱 传统收集事件</span>
+                                    <span class="text-[9px] opacity-60 font-normal">单人传家宝/固定单价</span>
+                                </button>
+                                <button onclick="setEventMode(36)" id="btn-mode-36" class="py-2.5 text-xs font-bold rounded bg-[#FF4654] text-white transition-all shadow font-apex flex flex-col items-center">
+                                    <span>36箱 里程碑/联动</span>
+                                    <span class="text-[9px] opacity-80 font-normal">通用近战/价格阶梯递增</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 制造金属 -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="input-metals" class="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></span> 现有制造金属：
+                                </label>
+                                <span id="max-metals-can-craft" class="text-[11px] text-blue-400 font-bold font-apex">可兑换 1 箱 (约 1650 金属/箱)</span>
+                            </div>
+                            <input type="number" id="input-metals" oninput="calculateOptimal()" value="0" min="0" step="10" class="w-full bg-gray-950 border border-gray-800 rounded-lg px-3.5 py-2.5 text-sm font-mono text-blue-300 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors" placeholder="输入你的制造金属，如: 9900">
+                        </div>
+
+                        <!-- 现有金币 -->
+                        <div>
+                            <label for="input-coins" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.5)]"></span> 现有 Apex 金币余额：
+                            </label>
+                            <input type="number" id="input-coins" oninput="calculateOptimal()" value="0" min="0" step="50" class="w-full bg-gray-950 border border-gray-800 rounded-lg px-3.5 py-2.5 text-sm font-mono text-yellow-300 focus:outline-none focus:border-yellow-500 focus:ring-1 focus:ring-yellow-500 transition-colors" placeholder="输入当前余额，如: 2150">
+                        </div>
+
+                        <!-- 免费箱配置 -->
+                        <div>
+                            <label for="input-free-packs" class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span> 额外免费活动包数量：
+                            </label>
+                            <select id="input-free-packs" onchange="calculateOptimal()" class="w-full bg-gray-950 border border-gray-800 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-gray-200">
+                                <option value="0" selected="">默认没有免费包 (0 箱)</option>
+                                <option value="1">1 箱 (通过挑战/任务白嫖)</option>
+                                <option value="2">2 箱 (活动免费节点赠送)</option>
+                                <option value="3">3 箱 (联动特殊途径)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 价格阶梯配置 -->
+                    <div id="price-config-card" class="bg-[#0e1320] rounded-xl p-6 border border-gray-800/80 shadow-xl space-y-4">
+                        <div class="flex justify-between items-center border-b border-gray-800 pb-3">
+                            <h2 class="text-sm font-extrabold text-white flex items-center gap-2 tracking-wide uppercase">
+                                <span class="text-[#FF4654]">02 /</span> 自定义“每箱金币价格”
+                            </h2>
+                            <span id="badge-preset-status" class="bg-red-500/10 text-[#FF4654] border border-[#FF4654]/20 text-[10px] px-2 py-0.5 rounded font-bold font-apex">36箱里程碑模式</span>
+                        </div>
+
+                        <!-- 傻瓜说明书 -->
+                        <div class="bg-slate-900/50 border border-slate-800 p-3 rounded-lg space-y-1.5">
+                            <h4 class="text-xs font-extrabold text-yellow-500 flex items-center gap-1">
+                                💡 大白话操作指南：
+                            </h4>
+                            <p class="text-[11px] text-gray-300 leading-relaxed">
+                                每一个活动的初始折扣和阶梯价格可能会发生变动。
+                                <br>1. 如果单箱价格变了，直接在下面修改对应<b>“AC单价”</b>。
+                                <br>2. 可以修改每个区间的<b>“第几箱”区间结束范围</b>，算法会自动自适应调整。
+                                <br>3. 在左侧选择 24 箱时，价格将被锁定为固定值（默认 700 AC 且不可更改）。
+                            </p>
+                        </div>
+
+                        <!-- 快速预设 -->
+                        <div id="presets-container" class="space-y-2">
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider text-yellow-400/90">
+                                🚀 一键加载主流官方计价阶梯：
+                            </label>
+                            <div class="grid grid-cols-2 gap-2" id="preset-buttons-group">
+                                <button onclick="applyPreset('standard36')" class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs py-2 rounded border border-gray-800 font-semibold transition-all">
+                                    36箱主流标配
+                                </button>
+                                <button onclick="applyPreset('ff7_36')" class="bg-slate-900 hover:bg-slate-800 text-slate-300 text-xs py-2 rounded border border-gray-800 font-semibold transition-all">
+                                    FF7/暗影旧版
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 区间编辑器 -->
+                        <div class="space-y-2 pt-1">
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider flex justify-between items-center">
+                                <span>🔧 各阶梯价格和结束箱数配置：</span>
+                            </label>
+                            <div class="space-y-2" id="custom-ranges-container">
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 1</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">1</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="1" min="1" max="36" onchange="updateRangeEnd(1, this.value)" class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="100" min="0" step="50" oninput="updateRangePrice(1, this.value)" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        
+                            <button onclick="removeRange(1)" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        
+                    </div>
+                
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 2</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">2</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="3" min="2" max="36" onchange="updateRangeEnd(2, this.value)" class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="300" min="0" step="50" oninput="updateRangePrice(2, this.value)" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        
+                            <button onclick="removeRange(2)" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        
+                    </div>
+                
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 3</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">4</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="5" min="4" max="36" onchange="updateRangeEnd(3, this.value)" class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="500" min="0" step="50" oninput="updateRangePrice(3, this.value)" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        
+                            <button onclick="removeRange(3)" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        
+                    </div>
+                
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 4</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">6</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="14" min="6" max="36" onchange="updateRangeEnd(4, this.value)" class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="700" min="0" step="50" oninput="updateRangePrice(4, this.value)" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        
+                            <button onclick="removeRange(4)" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        
+                    </div>
+                
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 5</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">15</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="36" min="15" max="36" onchange="updateRangeEnd(5, this.value)" class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="1000" min="0" step="50" oninput="updateRangePrice(5, this.value)" class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        
+                            <button onclick="removeRange(5)" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        
+                    </div>
+                </div>
+                            <div class="pt-2 flex gap-2">
+                                <button onclick="addNewRange()" id="btn-add-range" class="flex-1 bg-slate-950 hover:bg-slate-900 border border-gray-800 text-gray-300 py-2 rounded-lg text-xs font-semibold transition-all">
+                                    ➕ 新增阶梯价格区间
+                                </button>
+                                <button onclick="resetToDefaultRanges()" class="bg-gray-950 border border-gray-800 hover:bg-gray-900 text-gray-500 hover:text-gray-300 px-3 py-2 rounded-lg text-xs font-medium transition-all">
+                                    重置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    
+                    <!-- 结算面板 -->
+                    <div class="bg-gradient-to-br from-[#121929] to-[#080d17] rounded-2xl p-6 border border-slate-850 shadow-2xl relative overflow-hidden apex-glow">
+                        <div class="absolute right-0 top-0 translate-x-12 -translate-y-12 w-64 h-64 bg-red-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="bg-red-500/10 text-[#FF4654] border border-red-950/50 text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest font-apex">
+                                    🏆 RECOMMENDATION / 最佳省钱路径规划
+                                </span>
+                                <h3 id="panel-title-text" class="text-lg font-black text-white mt-2.5">36箱里程碑联动最优省钱路径</h3>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-wide">需获取的总道具数</p>
+                                <p id="result-items-unlocked" class="text-2xl font-black font-apex text-white">36 / 36</p>
+                            </div>
+                        </div>
+
+                        <!-- 黄金消费看板 -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                            <!-- 仍需金币 -->
+                            <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-850">
+                                <p class="text-xs text-gray-400 mb-1 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+                                    还需要准备的金币
+                                </p>
+                                <div class="flex items-baseline gap-1">
+                                    <span id="stat-coins-needed" class="text-3xl font-black font-mono text-yellow-400 font-apex">29,000</span>
+                                    <span class="text-xs text-slate-500 font-mono font-bold">AC</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1.5">金币箱总耗费 <span id="stat-total-coins-cost" class="font-mono text-slate-300">29,000</span> AC</p>
+                            </div>
+
+                            <!-- 金属兑换 -->
+                            <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-850">
+                                <p class="text-xs text-gray-400 mb-1 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                    建议兑换消耗的金属
+                                </p>
+                                <div class="flex items-baseline gap-1">
+                                    <span id="stat-metals-spent" class="text-3xl font-black font-mono text-blue-400 font-apex">1,650</span>
+                                    <span class="text-xs text-slate-500 font-bold">金属</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1.5">用于兑换 <span id="stat-crafted-count" class="text-blue-300 font-bold">1</span> 箱 | 剩余 <span id="stat-metals-left" class="text-slate-300">1,572</span></p>
+                            </div>
+
+                            <!-- 人民币花费（不含EA Play 8折） -->
+                            <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-850">
+                                <p class="text-xs text-gray-400 mb-1 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                    官方直充购买估算
+                                </p>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-base font-extrabold text-emerald-400">¥</span>
+                                    <span id="stat-real-cost" class="text-3xl font-black font-mono text-emerald-400 font-apex">1,664</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-1.5">不含打折卡或外区优惠</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 逻辑差错警示 -->
+                    <div id="education-contrast-panel" class="bg-[#0e1320] rounded-xl p-5 border border-gray-800/80 shadow space-y-4">
+                        <h4 class="text-xs font-black text-gray-400 uppercase tracking-wider flex items-center gap-2">
+                            <span>⚖️</span> 顺序差错警示：最优顺序 vs 错误顺序开销对比
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- 最优顺序 -->
+                            <div class="bg-slate-950/50 p-3.5 rounded-lg border border-emerald-950/50 space-y-1">
+                                <p class="text-xs text-emerald-400 font-bold flex items-center gap-1">
+                                    <span>🌟</span> 最优顺序：先用低价金币抽 ➔ 再兑换
+                                </p>
+                                <p class="text-[11px] text-gray-400 leading-relaxed">
+                                    首先利用阶梯价的超低价段金币进行购买。最终将高昂的 1000 AC 区间，通过预存的金属进行100%兑换，用免费包完美收尾。
+                                </p>
+                                <p class="text-xs text-emerald-400 font-bold pt-1.5">
+                                    需金币: <span id="cmp-opt-coins" class="text-sm font-mono font-black">29,000</span> AC
+                                </p>
+                            </div>
+                            <!-- 错误顺序 -->
+                            <div class="bg-slate-950/50 p-3.5 rounded-lg border border-red-950/50 space-y-1">
+                                <p class="text-xs text-red-400 font-bold flex items-center gap-1">
+                                    <span>❌</span> 错误顺序：先用金属兑换 ➔ 后用金币抽
+                                </p>
+                                <p class="text-[11px] text-gray-400 leading-relaxed">
+                                    一上来先用了金属去兑换紫装或道具，你的已获得箱子数瞬间被顶高，再去抽金币箱时直接失去低价前几箱的购买资格！
+                                </p>
+                                <p class="text-xs text-red-400 font-bold pt-1.5">
+                                    需金币: <span id="cmp-sub-coins" class="text-sm font-mono font-black">29,900</span> AC
+                                </p>
+                            </div>
+                        </div>
+                        <div id="cmp-saving-banner" class="bg-emerald-500/10 text-emerald-400 border border-emerald-950/30 rounded-lg p-3 text-center text-xs font-bold transition-all">🎉 遵循“先抽后兑”原则，通过合理调配资源，共为您节省了 <b>900 AC金币</b> 的不必要支出。</div>
+                    </div>
+
+                    <!-- 严格执行步骤指南 -->
+                    <div class="bg-[#0e1320] rounded-xl p-5 border border-gray-800/80 shadow space-y-4">
+                        <h3 class="text-sm font-extrabold text-white border-b border-gray-800 pb-2 flex items-center gap-2">
+                            <span>📋</span> 游戏内买单严格执行步骤（切勿颠倒操作）
+                        </h3>
+                        <div id="execution-plan-checklist" class="space-y-3 text-xs">
+                    <div class="bg-gray-950 p-3 rounded-lg border border-gray-900 flex items-start gap-2.5">
+                        <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-red-500 text-[#FF4654] border-gray-800 bg-slate-900 focus:ring-0">
+                        <div>
+                            <p class="font-extrabold text-white">步骤 1：先用金币在活动界面连抽 35 次</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                                这一步能将低箱数的折扣全部拿到（购买第 1 至第 35 箱）。
+                            </p>
+                        </div>
+                    </div>
+                
+                    <div class="bg-gray-950 p-3 rounded-lg border border-gray-900 flex items-start gap-2.5">
+                        <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-blue-500 text-blue-500 border-gray-800 bg-slate-900 focus:ring-0">
+                        <div>
+                            <p class="font-extrabold text-blue-400">步骤 2：利用制造金属兑换 1 个活动道具</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                                共消耗 <b class="text-white font-mono">1,650</b> 制造金属。请注意，兑换时，它会自动填补第 36 至第 36 箱的高单价区间，避免用真金白银买高价箱！
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 可视化大墙 -->
+            <div class="bg-[#0e1320] rounded-xl p-6 border border-gray-800/80 shadow">
+                <h3 class="text-sm font-extrabold text-white mb-1.5 flex items-center gap-2">
+                    <span>🧱</span> 箱子最优获取时序图（按第几箱直观展示）
+                </h3>
+                <p class="text-xs text-gray-400 mb-4">下方展示了从<b>第 1 箱</b>到最后一箱，每个阶段的最佳获取方式。将低箱数（金币折扣段）交由金币支付，高箱数（单价暴涨段）由制造金属和免费包接盘！</p>
+                <div class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-2" id="milestone-visualizer-wall">
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 1 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">100 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 2 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">300 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 3 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">300 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 4 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">500 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 5 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">500 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 6 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 7 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 8 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 9 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 10 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 11 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 12 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 13 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 14 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">700 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 15 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 16 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 17 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 18 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 19 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 20 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 21 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 22 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 23 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 24 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 25 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 26 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 27 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 28 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 29 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 30 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 31 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 32 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 33 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 34 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 35 抽</span>
+                        <span class="text-[11px] font-black leading-none">金币抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1000 AC</span>
+                    </div>
+                
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center bg-blue-500/10 border-blue-500/50 text-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.05)] transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 36 抽</span>
+                        <span class="text-[11px] font-black leading-none">金属抽</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">1650JS</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-4 mt-5 pt-4 border-t border-gray-850 text-[11px]">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-yellow-500/30 inline-block border border-yellow-500"></span>
+                        <span class="text-yellow-500 font-semibold">金币购买区 (在低箱数折扣区)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-blue-500/30 inline-block border border-blue-500"></span>
+                        <span class="text-blue-400 font-semibold">金属兑换区 (转嫁高单价原价区)</span>
+                    </div>
+                    <div class="flex items-center gap-1.5" id="legend-free-box-item" style="display: none;">
+                        <span class="w-3 h-3 rounded bg-red-500/30 inline-block border border-red-500"></span>
+                        <span class="text-red-400 font-semibold">免费活动包 (最贵的终点白嫖站)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 选项卡 2: 机制模拟沙盒 -->
+        <div id="content-sandbox" class="hidden space-y-8">
+            <div class="bg-[#0e1320] rounded-xl p-6 border border-gray-800 shadow-xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-800 pb-4">
+                    <div>
+                        <h2 class="text-lg font-black text-white">🎮 机制模拟体验沙盒</h2>
+                        <p class="text-xs text-gray-400 mt-1">您可以试一试，先用金属兑换，再买金币，看看在实际操作时乱序操作会多交多少金币学费！</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="resetSandbox()" class="bg-gray-800 hover:bg-gray-700 px-3.5 py-1.5 text-xs rounded-lg font-semibold text-gray-300 transition-all">
+                            🔄 重置沙盒
+                        </button>
+                        <button onclick="applyOptimalToSandbox()" class="bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 text-xs rounded-lg font-black text-white shadow-md transition-all">
+                            💡 一键模拟最优买单轨迹
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+                    <!-- 操作器 -->
+                    <div class="lg:col-span-4 space-y-5">
+                        <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/80 space-y-4">
+                            <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider">交互操作模拟：</h3>
+                            
+                            <!-- 金币买箱 -->
+                            <button onclick="sandboxAction('coin')" class="w-full bg-yellow-500/10 hover:bg-yellow-500/20 border border-yellow-500/40 text-yellow-300 px-4 py-3 rounded-lg text-sm font-bold flex flex-col items-center gap-1 transition-all">
+                                <span class="flex items-center gap-1.5">🪙 金币直接抽 1 个箱子</span>
+                                <span class="text-[11px] opacity-75 text-yellow-500 font-mono">
+                                    当前购买“第 <span id="sb-current-box-num" class="font-bold">1</span> 箱”单价：<span id="sb-coin-price" class="font-bold">100</span> AC
+                                </span>
+                            </button>
+
+                            <!-- 金属兑换 -->
+                            <button onclick="sandboxAction('metal')" class="w-full bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/40 text-blue-300 px-4 py-3 rounded-lg text-sm font-bold flex flex-col items-center gap-1 transition-all">
+                                <span class="flex items-center gap-1.5">🛠️ 金属兑换 1 个箱子</span>
+                                <span class="text-[11px] opacity-75 text-blue-500 font-mono">
+                                    消耗：1650 制造金属 (固定)
+                                </span>
+                            </button>
+
+                            <!-- 免费箱 -->
+                            <button id="sb-free-btn" onclick="sandboxAction('free')" class="w-full bg-gray-900 border border-gray-800 text-gray-600 px-4 py-3 rounded-lg text-sm font-bold flex flex-col items-center gap-1 opacity-50 cursor-not-allowed" disabled="true">
+                                <span class="flex items-center gap-1.5">🎁 开启 1 个免费活动箱</span>
+                                <span class="text-[11px] opacity-75 text-red-500 font-mono">
+                                    消耗：0 AC (完全免费)
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- 实时开销看板 -->
+                        <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/80 space-y-3 font-mono text-xs">
+                            <h4 class="text-[10px] font-bold text-gray-500 uppercase tracking-wider">实时累计消费计账：</h4>
+                            <div class="flex justify-between border-b border-gray-900 pb-1.5">
+                                <span class="text-gray-400">目前拥有进度:</span>
+                                <span id="sb-stat-owned" class="font-bold text-white">0 / 36</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-900 pb-1.5">
+                                <span class="text-yellow-500">累计消费金币:</span>
+                                <span id="sb-stat-coins-spent" class="font-bold text-yellow-400">0 AC</span>
+                            </div>
+                            <div class="flex justify-between border-b border-gray-900 pb-1.5">
+                                <span class="text-blue-400">累计消耗金属:</span>
+                                <span id="sb-stat-metals-spent" class="font-bold text-blue-400">0 金属</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-red-400">累计开启免费包数:</span>
+                                <span id="sb-stat-free-spent" class="font-bold text-red-300">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 诊断和轨迹面板 -->
+                    <div class="lg:col-span-8 space-y-4">
+                        <div id="sandbox-warning-box" class="bg-gray-950 p-4 rounded-xl border border-gray-800/80 space-y-4">
+                            <p class="text-xs text-gray-400 italic">在左侧进行模拟操作，右侧将为您实时展示箱子获取途径。</p>
+                        </div>
+
+                        <div class="bg-gray-950 p-4 rounded-xl border border-gray-800/80">
+                            <h4 class="text-xs font-bold text-gray-400 mb-3">📦 模拟活动道具盘（实时展示各个箱子来源）</h4>
+                            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5" id="sandbox-grids">
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#1</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#2</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#3</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#4</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#5</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#6</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#7</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#8</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#9</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#10</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#11</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#12</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#13</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#14</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#15</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#16</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#17</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#18</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#19</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#20</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#21</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#22</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#23</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#24</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#25</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#26</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#27</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#28</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#29</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#30</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#31</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#32</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#33</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#34</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#35</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] bg-slate-900/50 border-gray-800 text-gray-600">
+                        <span class="opacity-50 font-mono">#36</span>
+                        <span class="font-bold">待获取</span>
+                    </div>
+                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-900 bg-[#05070a]/60 py-6 mt-16 text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <p class="font-apex tracking-wide">© APEX SAVER MASTER - 万能最优省钱规划器</p>
+            <div class="flex items-center gap-2">
+                <span>工具设计与算法制作:</span>
+                <span class="text-gray-300 font-bold hover:text-[#FF4654] transition-colors">魁星点斗</span>
+                <span class="text-gray-600">|</span>
+                <span class="text-slate-400 font-mono font-bold tracking-wide">SenTineL7299</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 全局提示 (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[110] bg-slate-900 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform flex items-center gap-2 translate-y-20 opacity-0">
+        <span id="toast-icon">✨</span>
+        <span id="toast-message" class="text-xs font-semibold">💾 离线版 HTML 规划器已成功下载到本地！双击即可离线使用！</span>
+    </div>
+
+    <script>
+        // --- 核心全局状态 ---
+        let activeEventMode = 36; // 24 or 36
+        let customRanges = []; // 存储阶梯价格配置
+
+        // 默认预设
+        const PRESETS = {
+            standard36: [
+                { id: 1, start: 1, end: 1, price: 100 },
+                { id: 2, start: 2, end: 3, price: 300 },
+                { id: 3, start: 4, end: 5, price: 500 },
+                { id: 4, start: 6, end: 14, price: 700 },
+                { id: 5, start: 15, end: 36, price: 1000 }
+            ],
+            ff7_36: [
+                { id: 1, start: 1, end: 1, price: 100 },
+                { id: 2, start: 2, end: 4, price: 500 },
+                { id: 3, start: 5, end: 10, price: 700 },
+                { id: 4, start: 11, end: 36, price: 1000 }
+            ],
+            standard24: [
+                { id: 1, start: 1, end: 24, price: 700 }
+            ]
+        };
+
+        // 国区官方金币包面额与官价 (100%原生，无EA 8折)
+        const OFFICIAL_BUNDLES = [
+            { coins: 11500, price: 658, desc: "10000 + 1500 金币包" },
+            { coins: 6000, price: 348, desc: "5000 + 1000 金币包" },
+            { coins: 4350, price: 268, desc: "4000 + 350 金币包" },
+            { coins: 2150, price: 138, desc: "2000 + 150 金币包" },
+            { coins: 1000, price: 68, desc: "1000 金币包" },
+            { coins: 500, price: 35, desc: "500 金币包" }
+        ];
+
+        // --- 机制模拟沙盒核心状态 ---
+        let sbOwned = 0;
+        let sbCoinsSpent = 0;
+        let sbMetalsSpent = 0;
+        let sbFreeSpent = 0;
+        let sbLogs = [];
+        let sbBoxSources = []; // 存储每箱的来源：'coin', 'metal', 'free'
+
+        // --- 初始化配置 ---
+        window.onload = function() {
+            setEventMode(36); 
+            resetSandbox();
+        }
+
+        // 切换活动类型
+        function setEventMode(mode) {
+            activeEventMode = mode;
+            
+            const btn24 = document.getElementById("btn-mode-24");
+            const btn36 = document.getElementById("btn-mode-36");
+            const presetsContainer = document.getElementById("presets-container");
+            const btnAddRange = document.getElementById("btn-add-range");
+
+            if (mode === 24) {
+                btn24.className = "py-2.5 text-xs font-bold rounded bg-blue-600 text-white transition-all shadow font-apex flex flex-col items-center";
+                btn36.className = "py-2.5 text-xs font-bold rounded text-gray-400 hover:text-white transition-all flex flex-col items-center";
+                
+                // 24箱模式固定 700 AC 且锁定界面
+                customRanges = JSON.parse(JSON.stringify(PRESETS.standard24));
+                presetsContainer.classList.add("hidden");
+                btnAddRange.classList.add("hidden");
+                document.getElementById("badge-preset-status").innerText = "LOCKED (700 AC)";
+                document.getElementById("badge-preset-status").className = "bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px] px-2 py-0.5 rounded font-bold font-apex";
+                document.getElementById("panel-title-text").innerText = "24箱收集事件最优省钱路径";
+                document.getElementById("result-items-unlocked").innerText = "24 / 24";
+            } else {
+                btn36.className = "py-2.5 text-xs font-bold rounded bg-[#FF4654] text-white transition-all shadow font-apex flex flex-col items-center";
+                btn24.className = "py-2.5 text-xs font-bold rounded text-gray-400 hover:text-white transition-all flex flex-col items-center";
+                
+                customRanges = JSON.parse(JSON.stringify(PRESETS.standard36));
+                presetsContainer.classList.remove("hidden");
+                btnAddRange.classList.remove("hidden");
+                document.getElementById("badge-preset-status").innerText = "36箱里程碑模式";
+                document.getElementById("badge-preset-status").className = "bg-red-500/10 text-[#FF4654] border border-[#FF4654]/20 text-[10px] px-2 py-0.5 rounded font-bold font-apex";
+                document.getElementById("panel-title-text").innerText = "36箱里程碑联动最优省钱路径";
+                document.getElementById("result-items-unlocked").innerText = "36 / 36";
+            }
+
+            renderRanges();
+            calculateOptimal();
+            resetSandbox();
+        }
+
+        // 渲染价格区间编辑器
+        function renderRanges() {
+            const container = document.getElementById("custom-ranges-container");
+            let html = "";
+
+            customRanges.forEach((range, index) => {
+                const isLocked = (activeEventMode === 24);
+                html += `
+                    <div class="flex items-center gap-2 bg-gray-950 p-2 rounded-lg border border-gray-900">
+                        <div class="text-xs text-gray-500 font-bold font-mono">阶梯 ${index + 1}</div>
+                        <div class="flex-1 flex items-center gap-1">
+                            <span class="text-[11px] text-gray-400">第</span>
+                            <span class="text-xs font-bold text-white font-mono">${range.start}</span>
+                            <span class="text-[11px] text-gray-400">至</span>
+                            <input type="number" value="${range.end}" min="${range.start}" max="${activeEventMode}" 
+                                   onchange="updateRangeEnd(${range.id}, this.value)" ${isLocked ? 'disabled' : ''}
+                                   class="w-12 bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-xs font-mono text-center text-white focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[11px] text-gray-400">箱</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <input type="number" value="${range.price}" min="0" step="50"
+                                   oninput="updateRangePrice(${range.id}, this.value)" ${isLocked ? 'disabled' : ''}
+                                   class="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs font-mono text-center text-yellow-400 font-bold focus:outline-none focus:border-[#FF4654]">
+                            <span class="text-[10px] text-gray-500">AC/箱</span>
+                        </div>
+                        ${(!isLocked && customRanges.length > 1) ? `
+                            <button onclick="removeRange(${range.id})" class="text-gray-600 hover:text-red-400 px-1 transition-colors">✕</button>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // 修改某区间的终点箱数
+        function updateRangeEnd(id, val) {
+            const index = customRanges.findIndex(r => r.id === id);
+            if (index === -1) return;
+            
+            let endVal = parseInt(val) || activeEventMode;
+            endVal = Math.min(activeEventMode, Math.max(customRanges[index].start, endVal));
+            customRanges[index].end = endVal;
+
+            // 重新联锁调整后续区间的起止点
+            for (let i = index + 1; i < customRanges.length; i++) {
+                customRanges[i].start = customRanges[i - 1].end + 1;
+                if (customRanges[i].end < customRanges[i].start) {
+                    customRanges[i].end = customRanges[i].start;
+                }
+            }
+
+            // 裁剪超出总长度的区间
+            customRanges = customRanges.filter(r => r.start <= activeEventMode);
+            if (customRanges[customRanges.length - 1]) {
+                customRanges[customRanges.length - 1].end = activeEventMode;
+            }
+
+            renderRanges();
+            calculateOptimal();
+        }
+
+        // 修改区间单价
+        function updateRangePrice(id, val) {
+            const range = customRanges.find(r => r.id === id);
+            if (range) {
+                range.price = parseInt(val) || 0;
+                calculateOptimal();
+            }
+        }
+
+        // 移除区间段
+        function removeRange(id) {
+            if (customRanges.length <= 1) return;
+            customRanges = customRanges.filter(r => r.id !== id);
+            
+            // 重新整理起止关系
+            customRanges[0].start = 1;
+            for (let i = 1; i < customRanges.length; i++) {
+                customRanges[i].start = customRanges[i - 1].end + 1;
+            }
+            customRanges[customRanges.length - 1].end = activeEventMode;
+
+            renderRanges();
+            calculateOptimal();
+        }
+
+        // 新增价格区间
+        function addNewRange() {
+            const lastRange = customRanges[customRanges.length - 1];
+            if (lastRange.end >= activeEventMode) {
+                showToast("⚠️ 已达到活动最大箱数极限，请先将现有最后一档的终点箱数调小！", "warning");
+                return;
+            }
+
+            const newId = Date.now();
+            const newStart = lastRange.end + 1;
+            customRanges.push({
+                id: newId,
+                start: newStart,
+                end: activeEventMode,
+                price: 1000
+            });
+
+            renderRanges();
+            calculateOptimal();
+        }
+
+        // 快速应用预设价格
+        function applyPreset(type) {
+            customRanges = JSON.parse(JSON.stringify(PRESETS[type]));
+            renderRanges();
+            calculateOptimal();
+            showToast("🚀 已切换为 " + (type === 'standard36' ? '36箱主流新规' : 'FF7/暗影旧联动') + " 的价格体系！", "success");
+        }
+
+        // 重置为出厂
+        function resetToDefaultRanges() {
+            if (activeEventMode === 24) {
+                customRanges = JSON.parse(JSON.stringify(PRESETS.standard24));
+            } else {
+                customRanges = JSON.parse(JSON.stringify(PRESETS.standard36));
+            }
+            renderRanges();
+            calculateOptimal();
+        }
+
+        // --- 最核心：最优路径计算与排布逻辑 ---
+        function getPriceForBoxNumber(boxNum) {
+            const range = customRanges.find(r => boxNum >= r.start && boxNum <= r.end);
+            return range ? range.price : 1000;
+        }
+
+        function calculateOptimal() {
+            const metals = parseInt(document.getElementById("input-metals").value) || 0;
+            const coinsBal = parseInt(document.getElementById("input-coins").value) || 0;
+            const freePacks = parseInt(document.getElementById("input-free-packs").value) || 0;
+
+            // 折算规则：24箱紫装800/装，36箱通用1650/装
+            const metalCostPerBox = (activeEventMode === 24) ? 800 : 1650;
+            const maxCraftable = Math.floor(metals / metalCostPerBox);
+            document.getElementById("max-metals-can-craft").innerText = `可兑换 ${maxCraftable} 箱 (约 ${metalCostPerBox} 金属/箱)`;
+
+            const totalNeed = activeEventMode;
+            const F = Math.min(freePacks, totalNeed);
+            const M = Math.min(maxCraftable, totalNeed - F);
+            const C = totalNeed - F - M;
+
+            // 计算最优下的总金币花费
+            let optimalCoinsCost = 0;
+            for (let i = 1; i <= C; i++) {
+                optimalCoinsCost += getPriceForBoxNumber(i);
+            }
+
+            // 计算错误顺序（先兑换后金币）下的最惨金币开销：
+            let subOptimalCoinsCost = 0;
+            for (let i = (M + F + 1); i <= totalNeed; i++) {
+                subOptimalCoinsCost += getPriceForBoxNumber(i);
+            }
+
+            // 最终需要补充的金币 = 最优总花费 - 现有余额
+            const coinsNeeded = Math.max(0, optimalCoinsCost - coinsBal);
+
+            // 刷新核心看板数据
+            document.getElementById("stat-coins-needed").innerText = coinsNeeded.toLocaleString();
+            document.getElementById("stat-total-coins-cost").innerText = optimalCoinsCost.toLocaleString();
+            document.getElementById("stat-metals-spent").innerText = (M * metalCostPerBox).toLocaleString();
+            document.getElementById("stat-crafted-count").innerText = M;
+            document.getElementById("stat-metals-left").innerText = (metals - (M * metalCostPerBox)).toLocaleString();
+
+            // 计算官方金币包最省钱预算进行拼单 (动态规划凑单)
+            const fillBundles = solveBestCoinBundles(coinsNeeded);
+            document.getElementById("stat-real-cost").innerText = fillBundles.rmb.toLocaleString();
+
+            // 对比栏
+            document.getElementById("cmp-opt-coins").innerText = optimalCoinsCost.toLocaleString();
+            document.getElementById("cmp-sub-coins").innerText = subOptimalCoinsCost.toLocaleString();
+            
+            const cmpSavingBanner = document.getElementById("cmp-saving-banner");
+            const savingAmount = subOptimalCoinsCost - optimalCoinsCost;
+            if (savingAmount > 0) {
+                cmpSavingBanner.className = "bg-emerald-500/10 text-emerald-400 border border-emerald-950/30 rounded-lg p-3 text-center text-xs font-bold transition-all";
+                cmpSavingBanner.innerHTML = `🎉 遵循“先抽后兑”原则，通过合理调配资源，共为您节省了 <b>${savingAmount.toLocaleString()} AC金币</b> 的不必要支出。`;
+            } else {
+                cmpSavingBanner.className = "bg-slate-900 text-gray-400 border border-slate-800 rounded-lg p-3 text-center text-xs transition-all";
+                cmpSavingBanner.innerHTML = `⚖️ 您目前无需或者已集齐。最优与乱买路线一致。`;
+            }
+
+            // 渲染严格执行指南步骤卡片
+            renderExecutionChecklist(C, M, F, metalCostPerBox);
+
+            // 渲染 24/36 大进度可视化大墙
+            renderVisualizerWall(C, M, F);
+        }
+
+        // 动态规划：凑齐 AC 数量的最便宜官价人民币组合
+        function solveBestCoinBundles(needed) {
+            if (needed <= 0) return { rmb: 0, bundles: [] };
+
+            const maxTarget = needed + 2000; 
+            const dp = new Array(maxTarget + 1).fill(Infinity);
+            const parent = new Array(maxTarget + 1).fill(-1);
+
+            dp[0] = 0;
+
+            for (let i = 0; i <= maxTarget; i++) {
+                if (dp[i] === Infinity) continue;
+                for (let bIdx = 0; bIdx < OFFICIAL_BUNDLES.length; bIdx++) {
+                    const bundle = OFFICIAL_BUNDLES[bIdx];
+                    const nextCoins = i + bundle.coins;
+                    const nextPrice = dp[i] + bundle.price;
+                    if (nextCoins <= maxTarget) {
+                        if (nextPrice < dp[nextCoins]) {
+                            dp[nextCoins] = nextPrice;
+                            parent[nextCoins] = bIdx;
+                        }
+                    }
+                }
+            }
+
+            let bestCoins = needed;
+            let minRmb = Infinity;
+            for (let i = needed; i <= maxTarget; i++) {
+                if (dp[i] < minRmb) {
+                    minRmb = dp[i];
+                    bestCoins = i;
+                }
+            }
+
+            const counts = {};
+            OFFICIAL_BUNDLES.forEach(b => counts[b.coins] = 0);
+
+            let curr = bestCoins;
+            while (curr > 0 && parent[curr] !== -1) {
+                const bIdx = parent[curr];
+                const bundle = OFFICIAL_BUNDLES[bIdx];
+                counts[bundle.coins]++;
+                curr -= bundle.coins;
+            }
+
+            const finalBundles = OFFICIAL_BUNDLES.map(b => ({
+                ...b,
+                count: counts[b.coins] || 0
+            })).filter(b => b.count > 0);
+
+            return {
+                rmb: minRmb === Infinity ? 0 : minRmb,
+                bundles: finalBundles,
+                obtained: bestCoins
+            };
+        }
+
+        // 渲染严格的实操购买打勾清单
+        function renderExecutionChecklist(coinsCount, metalCount, freeCount, metalCost) {
+            const container = document.getElementById("execution-plan-checklist");
+            let html = "";
+            let step = 1;
+
+            if (coinsCount > 0) {
+                html += `
+                    <div class="bg-gray-950 p-3 rounded-lg border border-gray-900 flex items-start gap-2.5">
+                        <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-red-500 text-[#FF4654] border-gray-800 bg-slate-900 focus:ring-0">
+                        <div>
+                            <p class="font-extrabold text-white">步骤 ${step++}：先用金币在活动界面连抽 ${coinsCount} 次</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                                这一步能将低箱数的折扣全部拿到（购买第 1 至第 ${coinsCount} 箱）。
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (metalCount > 0) {
+                html += `
+                    <div class="bg-gray-950 p-3 rounded-lg border border-gray-900 flex items-start gap-2.5">
+                        <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-blue-500 text-blue-500 border-gray-800 bg-slate-900 focus:ring-0">
+                        <div>
+                            <p class="font-extrabold text-blue-400">步骤 ${step++}：利用制造金属兑换 ${metalCount} 个活动道具</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                                共消耗 <b class="text-white font-mono">${(metalCount * metalCost).toLocaleString()}</b> 制造金属。请注意，兑换时，它会自动填补第 ${coinsCount + 1} 至第 ${coinsCount + metalCount} 箱的高单价区间，避免用真金白银买高价箱！
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (freeCount > 0) {
+                html += `
+                    <div class="bg-gray-950 p-3 rounded-lg border border-gray-900 flex items-start gap-2.5">
+                        <input type="checkbox" class="mt-1 w-4 h-4 rounded accent-emerald-500 text-emerald-500 border-gray-800 bg-slate-900 focus:ring-0">
+                        <div>
+                            <p class="font-extrabold text-emerald-400">步骤 ${step++}：最后，开启你积攒的 ${freeCount} 箱免费活动包</p>
+                            <p class="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
+                                <b>【绝对避坑注意】</b>：这几箱免费包必须捂着留到最后全开完再开！因为它直接帮你抵消了最终单价最昂贵的 <b class="text-white font-mono">1000 AC</b> 原价大箱子，白嫖价值拉到最大化！
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (html === "") {
+                html = `<div class="text-gray-500 italic text-center py-2">所有活动道具已被你现有资源完全覆盖，无需额外投入！</div>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // 渲染可视化大格子墙 - 已极致优化：只显示第几抽、金币抽/金属抽、AC价/JS值，且保证完全居中内嵌不溢出
+        function renderVisualizerWall(coinsCount, metalCount, freeCount) {
+            const container = document.getElementById("milestone-visualizer-wall");
+            const legendFreeItem = document.getElementById("legend-free-box-item");
+            
+            if (freeCount > 0) {
+                legendFreeItem.style.display = "flex";
+            } else {
+                legendFreeItem.style.display = "none";
+            }
+
+            const metalCostPerBox = (activeEventMode === 24) ? 800 : 1650;
+
+            let html = "";
+            for (let i = 1; i <= activeEventMode; i++) {
+                let colorClass = "";
+                let typeText = "";
+                let detail = "";
+
+                if (i <= coinsCount) {
+                    colorClass = "bg-yellow-500/10 border-yellow-500/50 text-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.05)]";
+                    typeText = "金币抽";
+                    detail = `${getPriceForBoxNumber(i)} AC`;
+                } else if (i <= coinsCount + metalCount) {
+                    colorClass = "bg-blue-500/10 border-blue-500/50 text-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.05)]";
+                    typeText = "金属抽";
+                    detail = `${metalCostPerBox}JS`;
+                } else {
+                    colorClass = "bg-emerald-500/10 border-emerald-500/50 text-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.05)]";
+                    typeText = "免费包";
+                    detail = "0 AC";
+                }
+
+                html += `
+                    <div class="h-16 border rounded-lg flex flex-col justify-between py-2 px-0.5 text-center ${colorClass} transition-transform hover:scale-105 select-none overflow-hidden">
+                        <span class="text-[10px] font-bold tracking-tight leading-none">第 ${i} 抽</span>
+                        <span class="text-[11px] font-black leading-none">${typeText}</span>
+                        <span class="text-[10px] font-mono font-bold leading-none tracking-tighter">${detail}</span>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // --- 机制模拟沙盒核心控制算法逻辑 ---
+        function resetSandbox() {
+            sbOwned = 0;
+            sbCoinsSpent = 0;
+            sbMetalsSpent = 0;
+            sbFreeSpent = 0;
+            sbLogs = [];
+            sbBoxSources = Array(activeEventMode).fill(null);
+            
+            updateSandboxUI();
+            const logsContainer = document.getElementById("sandbox-logs");
+            logsContainer.innerHTML = `<div class="text-gray-500 italic">暂无模拟记录，点击左侧按钮进行操作</div>`;
+            
+            const warningBox = document.getElementById("sandbox-warning-box");
+            warningBox.innerHTML = `<p class="text-xs text-gray-400 italic">在左侧体验您的直觉买法，右侧会即时诊断省钱状态...</p>`;
+            warningBox.className = "bg-gray-950 p-4 rounded-xl border border-slate-800 min-h-[70px] flex items-center justify-center text-center transition-all";
+        }
+
+        function updateSandboxUI() {
+            document.getElementById("sb-current-box-num").innerText = Math.min(activeEventMode, sbOwned + 1);
+            document.getElementById("sb-coin-price").innerText = getPriceForBoxNumber(Math.min(activeEventMode, sbOwned + 1));
+            
+            document.getElementById("sb-stat-owned").innerText = `${sbOwned} / ${activeEventMode}`;
+            document.getElementById("sb-stat-coins-spent").innerText = `${sbCoinsSpent.toLocaleString()} AC`;
+            
+            const metalCost = (activeEventMode === 24) ? 800 : 1650;
+            document.getElementById("sb-stat-metals-spent").innerText = `${sbMetalsSpent.toLocaleString()} 金属`;
+            document.getElementById("sb-stat-free-spent").innerText = sbFreeSpent;
+
+            // 渲染沙盒箱子盘
+            const gridContainer = document.getElementById("sandbox-grids");
+            let html = "";
+            for (let i = 1; i <= activeEventMode; i++) {
+                const source = sbBoxSources[i - 1];
+                let colorClass = "bg-slate-900/50 border-gray-800 text-gray-600";
+                let text = "待获取";
+                if (source === 'coin') {
+                    colorClass = "bg-yellow-500/10 border-yellow-500 text-yellow-500 border-yellow-500/55";
+                    text = "金币";
+                } else if (source === 'metal') {
+                    colorClass = "bg-blue-500/10 border-blue-500 text-blue-400 border-blue-500/55";
+                    text = "金属兑换";
+                } else if (source === 'free') {
+                    colorClass = "bg-emerald-500/10 border-emerald-500 text-emerald-400 border-emerald-500/55";
+                    text = "免费包";
+                }
+                html += `
+                    <div class="h-10 border rounded flex flex-col items-center justify-center text-[9px] ${colorClass}">
+                        <span class="opacity-50 font-mono">#${i}</span>
+                        <span class="font-bold">${text}</span>
+                    </div>
+                `;
+            }
+            gridContainer.innerHTML = html;
+
+            // 限制免费箱按钮可用性
+            const maxFree = parseInt(document.getElementById("input-free-packs").value) || 0;
+            const freeBtn = document.getElementById("sb-free-btn");
+            if (maxFree === 0) {
+                freeBtn.setAttribute("disabled", "true");
+                freeBtn.className = "w-full bg-gray-900 border border-gray-800 text-gray-600 px-4 py-3 rounded-lg text-sm font-bold flex flex-col items-center gap-1 opacity-50 cursor-not-allowed";
+            } else {
+                freeBtn.removeAttribute("disabled");
+                freeBtn.className = "w-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 text-red-300 px-4 py-3 rounded-lg text-sm font-bold flex flex-col items-center gap-1 transition-all";
+            }
+        }
+
+        function sandboxAction(type) {
+            if (sbOwned >= activeEventMode) {
+                showToast("⚠️ 模拟道具盘已全部集齐！", "warning");
+                return;
+            }
+
+            const boxIndex = sbOwned;
+            const boxNumber = boxIndex + 1;
+            const metalCost = (activeEventMode === 24) ? 800 : 1650;
+
+            if (type === 'coin') {
+                const price = getPriceForBoxNumber(boxNumber);
+                sbCoinsSpent += price;
+                sbBoxSources[boxIndex] = 'coin';
+                addSandboxLog(`🪙 购买第 ${boxNumber} 箱，花费 ${price} AC 金币`);
+            } else if (type === 'metal') {
+                sbMetalsSpent += metalCost;
+                sbBoxSources[boxIndex] = 'metal';
+                addSandboxLog(`🛠️ 消耗 ${metalCost} 制造金属兑换了第 ${boxNumber} 箱`);
+            } else if (type === 'free') {
+                const maxFree = parseInt(document.getElementById("input-free-packs").value) || 0;
+                if (sbFreeSpent >= maxFree) {
+                    showToast(`⚠️ 你配置的额外免费包额度只有 ${maxFree} 个，不能超支开启！`, "error");
+                    return;
+                }
+                sbFreeSpent++;
+                sbBoxSources[boxIndex] = 'free';
+                addSandboxLog(`🎁 开启第 ${boxNumber} 箱：使用活动免费任务包（0 AC）`);
+            }
+
+            sbOwned++;
+            updateSandboxUI();
+        }
+
+        function addSandboxLog(msg) {
+            const logsContainer = document.getElementById("sandbox-logs");
+            sbLogs.unshift(msg); 
+            logsContainer.innerHTML = sbLogs.map(log => `<div class="py-1 border-b border-gray-900/50 text-gray-300">${log}</div>`).join("");
+        }
+
+        function diagnoseSandbox() {
+            // 已移除诊断逻辑
+        }
+
+        function applyOptimalToSandbox() {
+            resetSandbox();
+            const metals = parseInt(document.getElementById("input-metals").value) || 0;
+            const freePacks = parseInt(document.getElementById("input-free-packs").value) || 0;
+            const metalCostPerBox = (activeEventMode === 24) ? 800 : 1650;
+            const maxCraftable = Math.floor(metals / metalCostPerBox);
+
+            const totalNeed = activeEventMode;
+            const F = Math.min(freePacks, totalNeed);
+            const M = Math.min(maxCraftable, totalNeed - F);
+            const C = totalNeed - F - M;
+
+            // 完美时序序列模拟
+            for (let i = 0; i < C; i++) sandboxAction('coin');
+            for (let i = 0; i < M; i++) sandboxAction('metal');
+            for (let i = 0; i < F; i++) sandboxAction('free');
+
+            showToast("💡 成功一键模拟黄金最优买单轨迹！", "success");
+        }
+
+        // --- 选项卡切换 ---
+        function switchTab(tabId) {
+            const calcBtn = document.getElementById("tab-calculator");
+            const sandBtn = document.getElementById("tab-sandbox");
+            const calcContent = document.getElementById("content-calculator");
+            const sandContent = document.getElementById("content-sandbox");
+
+            if (tabId === 'calculator') {
+                calcBtn.className = "px-5 py-3 text-sm font-bold border-b-2 border-[#FF4654] text-[#FF4654] transition-all flex items-center gap-2";
+                sandBtn.className = "px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white transition-all flex items-center gap-2";
+                calcContent.classList.remove("hidden");
+                sandContent.classList.add("hidden");
+            } else {
+                sandBtn.className = "px-5 py-3 text-sm font-bold border-b-2 border-[#FF4654] text-[#FF4654] transition-all flex items-center gap-2";
+                calcBtn.className = "px-5 py-3 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white transition-all flex items-center gap-2";
+                sandContent.classList.remove("hidden");
+                calcContent.classList.add("hidden");
+                resetSandbox();
+            }
+        }
+
+        // --- 离线打包一键下载 HTML 功能 ---
+        function downloadHTMLFile() {
+            try {
+                // 读取当前整个 DOM 的 HTML 源码，组装成完成的单文件
+                const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                
+                // 创建虚拟 A 标签触发浏览器下载
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "apex_calc.html";
+                document.body.appendChild(a);
+                a.click();
+                
+                // 清理
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("💾 离线版 HTML 规划器已成功下载到本地！双击即可离线使用！", "success");
+            } catch (err) {
+                console.error("离线打包下载失败: ", err);
+                showToast("❌ 打包下载失败，可能受限于当前浏览器环境安全性沙盒限制，您可以复制全代码直接在电脑上保存为 .html 文件使用！", "error");
+            }
+        }
+
+        // 提示信息 (Toast)
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById("toast");
+            const toastMessage = document.getElementById("toast-message");
+            const toastIcon = document.getElementById("toast-icon");
+
+            toastMessage.innerText = message;
+            if (type === 'success') {
+                toastIcon.innerText = "✨";
+                toast.className = "fixed bottom-5 right-5 z-[110] bg-slate-900 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-0 opacity-100 flex items-center gap-2";
+            } else if (type === 'warning') {
+                toastIcon.innerText = "⚠️";
+                toast.className = "fixed bottom-5 right-5 z-[110] bg-slate-900 border border-yellow-500/30 text-yellow-400 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-0 opacity-100 flex items-center gap-2";
+            } else {
+                toastIcon.innerText = "❌";
+                toast.className = "fixed bottom-5 right-5 z-[110] bg-slate-900 border border-red-500/30 text-red-400 px-4 py-3 rounded-lg shadow-2xl transition-all duration-300 transform translate-y-0 opacity-100 flex items-center gap-2";
+            }
+
+            // 3秒后自动消失
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+                toast.classList.remove("translate-y-0", "opacity-100");
+            }, 3000);
+        }
+
+        // 简易开启模态框与关闭
+        function openShareModal() {
+            document.getElementById("share-modal").classList.remove("hidden");
+        }
+        function closeShareModal() {
+            document.getElementById("share-modal").classList.add("hidden");
+        }
+    </script>
+
+</body></html>
